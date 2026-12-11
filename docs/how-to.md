@@ -7,6 +7,24 @@ Adding a hook is as simple as creating a file. This can be accomplished using yo
 echo "npm test" > .husky/pre-commit
 ```
 
+## Using Git LFS with Husky
+
+Husky manages the hooks in `.husky/_/`. If Git LFS reports `Hook already exists`, don't overwrite those files: the next Husky install will replace them.
+
+With Git LFS installed, run this in the repository to configure its filters without installing hooks:
+
+```shell
+git lfs install --local --skip-repo
+```
+
+Add the Git LFS command to `.husky/pre-push` (create the file if needed). Keep it after any existing checks and preserve `"$@"` so Git LFS receives the remote name and URL:
+
+```shell
+git lfs pre-push "$@"
+```
+
+Run `git lfs update --manual` to see any other hooks your version of Git LFS needs. Put each command in the matching `.husky/<hook-name>` file, not in `.husky/_/`. Commit these hook files so other contributors get them when they install Husky.
+
 ## Startup files
 
 Husky allows you to execute local commands before running hooks. It reads commands from these files:
