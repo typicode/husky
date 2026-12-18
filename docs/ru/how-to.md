@@ -274,6 +274,14 @@ Git необходимо настроить, а husky необходимо на�
 }
 ```
 
+```json [vlt]
+{
+  "scripts": {
+  "prepare": "husky" // [!code hl]
+}
+}
+```
+
 :::
 
 Запустить `prepare` once:
@@ -295,6 +303,10 @@ yarn run postinstall
 
 ```sh [bun]
 bun run preparation
+```
+
+```sh [vlt]
+vlt run preparation
 ```
 
 :::
@@ -319,6 +331,11 @@ yarn test
 ```
 
 ```sh [bun]
+# .husky/pre-commit
+тест булочки
+```
+
+```sh [vlt]
 # .husky/pre-commit
 тест булочки
 ```

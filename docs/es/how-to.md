@@ -283,6 +283,14 @@ Ejecute el comando `husky` una vez en su repositorio. Lo ideal es incluirlo en e
 }
 ```
 
+```json [vlt]
+{
+  "scripts": {
+    "prepare": "husky" // [!code hl]
+  }
+}
+```
+
 :::
 
 Ejecute `prepare` una vez
@@ -304,6 +312,10 @@ yarn run postinstall
 
 ```sh [bun]
 bun run prepare
+```
+
+```sh [vlt]
+vlt run prepare
 ```
 
 :::
@@ -330,6 +342,11 @@ yarn test
 ```sh [bun]
 # .husky/pre-commit
 bun test
+```
+
+```sh [vlt]
+# .husky/pre-commit
+vlt run test
 ```
 
 :::

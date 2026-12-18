@@ -274,6 +274,14 @@ Git 需要配置，husky 需要在 `.husky/` 中设置文件。
 }
 ```
 
+```json [vlt]
+{
+  "scripts": {
+    "prepare": "husky" // [!code hl]
+  }
+}
+```
+
 :::
 
 运行一次 `prepare`：
@@ -295,6 +303,10 @@ yarn run postinstall
 
 ```sh [bun]
 bun run prepare
+```
+
+```sh [vlt]
+vlt run prepare
 ```
 
 :::
@@ -321,6 +333,11 @@ yarn test
 ```sh [bun]
 # .husky/pre-commit
 bun test
+```
+
+```sh [vlt]
+# .husky/pre-commit
+vlt run test
 ```
 
 :::

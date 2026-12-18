@@ -22,6 +22,10 @@ yarn add --dev pinst
 bun add --dev husky
 ```
 
+```shell [vlt]
+vlt install --save-dev husky
+```
+
 :::
 
 ## `husky init` <Badge type="tip" text="推荐" />
@@ -45,6 +49,10 @@ pnpm exec husky init
 
 ```shell [bun]
 bunx husky init
+```
+
+```shell [vlt]
+vlx husky init
 ```
 
 :::
