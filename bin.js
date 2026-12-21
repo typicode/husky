@@ -7,6 +7,15 @@ let p, a, n, s, o, d
 p = process
 a = p.argv[2]
 
+if (['--help', '-h'].includes(a)) {
+	console.log('Usage: husky [directory]\n       husky init\n       husky --help | --version')
+	p.exit()
+}
+if (['--version', '-v'].includes(a)) {
+	console.log(JSON.parse(f.readFileSync(new URL('package.json', import.meta.url))).version)
+	p.exit()
+}
+
 if (a == 'init') {
 	n = 'package.json'
 	s = f.readFileSync(n)
